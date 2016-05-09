@@ -6,9 +6,9 @@ The goal of OpenEventDatabase if to share geo and time related data thru an open
 
 It tries to answer to what/where/when questions.
 
-The basic data is an **Event** defined through a geojson paylod.
+The basic data is an **Event** defined through a _geojson paylod_.
 
-The _geometry_ part contains the "where" information and the _properties_ part contains the what and when details.
+The _geometry_ part contains the "where" information and the _properties_ part contains the _what_ and _when_ details.
 
 ## Some events examples
 
