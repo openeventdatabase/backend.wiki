@@ -1,4 +1,4 @@
-Welcome to the OpenEventDatabase API wiki!
+Welcome to the OpenEventDatabase API quick FAQ !
 
 # The big picture
 
@@ -17,7 +17,7 @@ Public transport related events can also be share like delays, cancellations.
 Safety alerts, weather warnings, are also useful to share.
 This first set of examples are _unscheduled_ events.
 
-A second type of event are schedules ones, like public transport timetables, movie times, planned road works, etc.
+A second type of event are schedules ones, like public transport timetables, movie times, planned road works, holidays, etc.
 
 The third type of events are the _forecast_ ones, like weather forecast, traffic forecast.
 
