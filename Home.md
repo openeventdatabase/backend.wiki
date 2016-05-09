@@ -55,6 +55,13 @@ The returned event is a valid geojson feature with the original fields and the f
 * createdate : event creation timestamp (UTC based)
 * lastupdate : event last update timestamp (UTC based)
 
+Example:
+
+`{
+  "type":"FeatureCollection", "features": [`
+`  {"type":"Feature", "properties": {"id": "c94dcdba-c8a8-4811-8dbd-e14a8c7a90a0", "stop": "2016-04-21 16:00:00+00:00", "type": "forecast", "what": "weather.alert.wind", "label": "Soyez vigilant: Vent violent", "start": "2016-04-20 16:00:00+00:00", "source": "http://vigilance.meteo.fr", "createdate": "2016-05-03T16:12:55.87051", "lastupdate": "2016-05-03T16:12:55.87051", "alert_level": "alert", "where_INSEE": "81"}, "geometry":{"type":"Point","coordinates":[2.16571412880826,43.7857378154605]} },
+...`
+
 # Search events using the API
 
 http://api.openeventdatabase.org/event returns the last events shared which are active "now".
@@ -68,3 +75,7 @@ Parameters can be used to select events:
 
 The result returned is a geojson FeatureCollection. By default, the geometry portion is replaced by the event geometry centroid, unless you ask for full geometries using the geom=full parameter.
 Only the first 200 events are returned.
+
+Examples:
+* weather alerts that were active on 2016-04-21 12:00: http://api.openeventdatabase.org/event?when=2016-04-21T12:00&what=weather.alert
+* events taking place near longitude 2.1657 and latitude 43.7857 on 2016-04-21 from 12:00 to 14:00 http://api.openeventdatabase.org/event?start=2016-04-21T12:00&stop-2016-04-21T14:00&near=2.1657,43.7857
