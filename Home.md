@@ -80,12 +80,14 @@ http://api.openeventdatabase.org/event returns the last events shared which are 
 
 Parameters can be used to select events:
 * **what** : will return event starting with the "what" parameter, example: what=weather.warning
-* **when** : will return events overlapping with the timestamp provided (default is "now")
+* **when** : will return events overlapping with the timestamp provided (default is "now"), accepts ISO8601 formatted dates as well as keywords like now/today/yesterday/tomorrow/lasthour/nexthour
 * **start** and/or **stop** : will return events overlapping the timerange (defaults are "now")
 * **bbox** : returns events in the corresponding geographic bounding box (E,S,W,N)
 * **near** : returns events near the longitude,latitude provided. A maximum distance (in meters) can be given.
 
-The result returned is a geojson FeatureCollection. By default, the geometry portion is replaced by the event geometry centroid, unless you ask for full geometries using the geom=full parameter.
+
+The result returned is a geojson FeatureCollection. By default, the geometry portion is replaced by the event geometry centroid, unless you ask for full geometries using the geom=full parameter or geom={snaptogrid} to simplify the geometry. Example: geom=0.01 will simplify geometry to 0.01°.
+
 Only the first 200 events are returned.
 
 Examples:
