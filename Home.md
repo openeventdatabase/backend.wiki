@@ -1,6 +1,7 @@
 Welcome to the OpenEventDatabase API quick FAQ !
-
 # The big picture
+
+![OpenEventDatabase logo](https://raw.githubusercontent.com/openeventdatabase/backend/master/oedb.png)
 
 The goal of OpenEventDatabase if to share geo and time related data thru an open public API.
 
