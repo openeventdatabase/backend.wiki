@@ -81,7 +81,7 @@ http://api.openeventdatabase.org/event returns the last events shared which are 
 
 Parameters can be used to select events:
 * **what** : will return event starting with the "what" parameter, example: what=weather.warning
-* **when** : will return events overlapping with the timestamp provided (default is "now"), accepts ISO8601 formatted dates as well as keywords like now/today/yesterday/tomorrow/lasthour/nexthour
+* **when** : will return events overlapping with the timestamp provided (default is "now"), accepts ISO8601 formatted dates as well as keywords like now/today/yesterday/tomorrow/lasthour/nexthour/ (all combinations of last/next + number + months/days/hours/minutes)
 * **start** and/or **stop** : will return events overlapping the timerange (defaults are "now")
 * **bbox** : returns events in the corresponding geographic bounding box (E,S,W,N)
 * **near** : returns events near the longitude,latitude provided. A maximum distance (in meters) can be given.
@@ -94,10 +94,11 @@ Only the first 200 events are returned.
 Examples:
 * weather alerts that were active on 2016-04-21 12:00: http://api.openeventdatabase.org/event?when=2016-04-21T12:00&what=weather.alert
 * events taking place near longitude 2.1657 and latitude 43.7857 on 2016-04-21 from 12:00 to 14:00 http://api.openeventdatabase.org/event?start=2016-04-21T12:00&stop-2016-04-21T14:00&near=2.1657,43.7857
+* traffic accidents near longitude 2.36 and latitude 48.85 (Paris center) within the last 10 minutes http://api.openeventdatabase.org/event?what=traffic.accident&near=2.36,48.85&when=last10minutes
 
 As the search results are geojson Featurecollections, is it easy to display them on maps:
 * [Air pollution forecast around Paris](http://umap.openstreetmap.fr/fr/map/prevision-de-niveau-de-pollution-de-lair-pour-dema_89026)
 * [Traffic problems around Paris](http://umap.openstreetmap.fr/fr/map/test-infos-circulation_88975)
 * [Water level and flood alerts](http://umap.openstreetmap.fr/fr/map/hauteur-des-cours-deau-le-5-juin-2016-a-10h_88440)
 * [Euro2016 footbal matchs](http://umap.openstreetmap.fr/fr/map/les-matchs-de-leuro-2016_88891)
-* [Historic aerial pictures of Notre Dame shot before WWII](http://umap.openstreetmap.fr/fr/map/photos-aeriennes-davant-guerre-de-notre-dame-de-pa_87467)
+* [Historic aerial pictures](http://umap.openstreetmap.fr/fr/map/photos-aeriennes_87467)
