@@ -3,7 +3,7 @@ Welcome to the OpenEventDatabase API quick FAQ !
 
 ![OpenEventDatabase logo](https://raw.githubusercontent.com/openeventdatabase/backend/master/oedb.png)
 
-The goal of OpenEventDatabase if to share geo and time related data thru an open public API.
+The goal of OpenEventDatabase is to share geo and time related data thru an open public API.
 
 It tries to answer to what/where/when questions.
 
@@ -18,7 +18,7 @@ Public transport related events can also be share like delays, cancellations.
 Safety alerts, weather warnings, are also useful to share.
 This first set of examples are _unscheduled_ events.
 
-A second type of event are schedules ones, like public transport timetables, movie times, planned road works, holidays, etc.
+A second type of event are scheduled ones, like public transport timetables, movie times, planned road works, holidays, etc.
 
 The third type of events are the _forecast_ ones, like weather forecast, traffic forecast.
 
