@@ -77,7 +77,7 @@ Example:
 
 # Search events using the API
 
-http://api.openeventdatabase.org/event returns the last events shared which are active "now".
+GET http://api.openeventdatabase.org/event returns the last events which are active "now".
 
 Parameters can be used to select events:
 * **what** : will return event starting with the "what" parameter, example: what=weather.warning
@@ -86,7 +86,7 @@ Parameters can be used to select events:
 * **bbox** : returns events in the corresponding geographic bounding box (E,S,W,N)
 * **near** : returns events near the longitude,latitude provided. A maximum distance (in meters) can be given.
 
-
+Exemple: 
 The result returned is a geojson FeatureCollection. By default, the geometry portion is replaced by the event geometry centroid, unless you ask for full geometries using the geom=full parameter or geom={snaptogrid} to simplify the geometry. Example: geom=0.01 will simplify geometry to 0.01°.
 
 Only the first 200 events are returned.
@@ -102,3 +102,15 @@ As the search results are geojson Featurecollections, is it easy to display them
 * [Water level and flood alerts](http://umap.openstreetmap.fr/fr/map/hauteur-des-cours-deau-le-5-juin-2016-a-10h_88440)
 * [Euro2016 footbal matchs](http://umap.openstreetmap.fr/fr/map/les-matchs-de-leuro-2016_88891)
 * [Historic aerial pictures](http://umap.openstreetmap.fr/fr/map/photos-aeriennes_87467)
+
+# Search events around a given geometry
+
+POST http://api.openeventdatabase.org/event/search allows to pass a geometry to search around.
+
+The post payload must be a geojson feature, with the following parameters:
+* **what**, **when**, **start/stop** can be used (see above)
+* **buffer** to set a buffer around the given geometry (in meters, default is 1000 around Linestring and 0 for other types of geometry)
+
+Example:
+
+`curl -X POST "http://api.openeventdatabase.org/event/search?when=today&buffer=500" -d @travel.json`
