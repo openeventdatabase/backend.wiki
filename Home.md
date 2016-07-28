@@ -29,7 +29,7 @@ Last type (so far) is _observed_ events like weather temperature.
 No private information or private events should be shared thru OpenEventDatabase.
 Copyrighted data cannot be shared due to all legal issues it could generate.
 
-# Add an event to database
+# Publish an event in database
 
 POST the event to http://api.openeventdatabase.org/event
 
@@ -82,7 +82,7 @@ GET http://api.openeventdatabase.org/event returns the last events which are act
 Parameters can be used to select events:
 * **what** : will return event starting with the "what" parameter, example: what=weather.warning
 * **when** : will return events overlapping with the timestamp provided (default is "now"), accepts ISO8601 formatted dates as well as keywords like now/today/yesterday/tomorrow/lasthour/nexthour/ (all combinations of last/next + number + months/days/hours/minutes)
-* **start** and/or **stop** : will return events overlapping the timerange (defaults are "now")
+* **start** and/or **stop** : will return events intersecting the timerange (defaults are "now", you can use relative keyword like LASTHOUR, NEXT2DAYS, etc)
 * **bbox** : returns events in the corresponding geographic bounding box (E,S,W,N)
 * **near** : returns events near the longitude,latitude provided. A maximum distance (in meters) can be given.
 * **polyline** : returns events located with a **buffer** distance (in meters) around the encoded polyline (as returned by usual routing engines like OSRM, GraphHopper, etc)
