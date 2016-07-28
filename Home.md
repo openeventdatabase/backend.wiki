@@ -85,6 +85,7 @@ Parameters can be used to select events:
 * **start** and/or **stop** : will return events overlapping the timerange (defaults are "now")
 * **bbox** : returns events in the corresponding geographic bounding box (E,S,W,N)
 * **near** : returns events near the longitude,latitude provided. A maximum distance (in meters) can be given.
+* **polyline** : returns events located with a **buffer** distance (in meters) around the encoded polyline (as returned by usual routing engines like OSRM, GraphHopper, etc)
 
 Exemple: 
 The result returned is a geojson FeatureCollection. By default, the geometry portion is replaced by the event geometry centroid, unless you ask for full geometries using the geom=full parameter or geom={snaptogrid} to simplify the geometry. Example: geom=0.01 will simplify geometry to 0.01°.
