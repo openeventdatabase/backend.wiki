@@ -1,15 +1,18 @@
 OEDB API does not support authentication in its current implementation.
 
-In order to "lock" events, it is possible to set a **secret** when the event is created (on POST).
+In order to "lock" events, it is possible to set a **secret** when the event is created (on **POST**).
 
-PUT/PATCH and DELETE on the same event are only authorized if the same secret is provided in the properties or as a parameter in the query.
+**PUT**/**PATCH** and **DELETE** on the same event are only authorized if the same secret is provided in the properties or as a parameter in the query.
 
 On GET, the secret is hidden from the results.
 
-Example:
+Once set, the secret cannot be changed by PUT/PATCH. The secret value choice (type, length, etc) is up to the event contributor.
 
-New event created with a secret key:
-`{
+## Example:
+
+New event created with a secret key during **POST**:
+
+    {
     "geometry": {
         "coordinates": [
             3.816597,
@@ -29,12 +32,13 @@ New event created with a secret key:
         "secret": "123456"
     },
     "type": "Feature"
-}
-`
+    }
+
 Id returned: 704c2705-b9b1-4e99-b7df-ebc15c23f901
 
-The following PUT is ok:
-`{
+The following **PUT** is ok:
+
+    {
     "geometry": {
         "coordinates": [
             3.816597,
@@ -52,7 +56,8 @@ The following PUT is ok:
         "secret": "123456"
     },
     "type": "Feature"
-}
-`
-Event DELETE can be done with: 
-`http DELETE "http://api.openeventdatabase.org/event/704c2705-b9b1-4e99-b7df-ebc15c23f901?secret=123456"`
+    }
+
+Event **DELETE** can be done with: 
+
+    http DELETE "http://api.openeventdatabase.org/event/704c2705-b9b1-4e99-b7df-ebc15c23f901?secret=123456"
