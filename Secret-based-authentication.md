@@ -1,4 +1,4 @@
-OEDB API does not support authentication in its current implementation.
+OEDB API does not support a full authentication mecanism in its current implementation but uses a simpler mecanism described below.
 
 In order to "lock" events, it is possible to set a **secret** when the event is created (on **POST**).
 
