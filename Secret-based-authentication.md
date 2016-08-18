@@ -4,9 +4,9 @@ In order to "lock" events, it is possible to set a **secret** when the event is 
 
 **PUT**/**PATCH** and **DELETE** on the same event are only authorized if the same secret is provided in the properties or as a parameter in the query.
 
-On GET, the secret is hidden from the results.
+On **GET**, the secret is hidden from the results.
 
-Once set, the secret cannot be changed by PUT/PATCH. The secret value choice (type, length, etc) is up to the event contributor.
+Once set, **the secret cannot be changed** by PUT/PATCH. The secret value choice (type, length, etc) is up to the event contributor.
 
 ## Example:
 
