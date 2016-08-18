@@ -8,6 +8,8 @@ On **GET**, the secret is hidden from the results.
 
 Once set, **the secret cannot be changed** by PUT/PATCH. The secret value choice (type, length, etc) is up to the event contributor.
 
+Make sure **HTTPS** is used so that the secret is never transmitted in clear text on the network.
+
 ## Example:
 
 New event created with a secret key during **POST**:
@@ -60,4 +62,4 @@ The following **PUT** is ok:
 
 Event **DELETE** can be done with: 
 
-    http DELETE "http://api.openeventdatabase.org/event/704c2705-b9b1-4e99-b7df-ebc15c23f901?secret=123456"
+    http DELETE "https://api.openeventdatabase.org/event/704c2705-b9b1-4e99-b7df-ebc15c23f901?secret=123456"
